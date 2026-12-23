@@ -1,0 +1,6 @@
+.env
+__pycache__/
+users.databas
+users.db
+rooms.json
+/Microsoft/Windows/PowerShell/ModuleAnalysisCache

@@ -1,0 +1,71 @@
+{% extends 'layout.html' %}
+{% set page_class = 'lobby-page' %}
+{% block content %}
+<main class="lobby">
+    <header class="lobby-banner">
+        <h1>Chat rooms</h1>
+        <p>Start a conversation or join an active room.</p>
+    </header>
+
+    <div class="lobby-panels">
+        <form method="post" class="room-form">
+            <h2>{{ 'Create a room' if session.username else 'Join as a guest' }}</h2>
+            {% if session.username %}
+            <div>
+                <label for="nickname">Username</label>
+                <input id="nickname" value="{{ session.username }}" readonly>
+            </div>
+            <div>
+                <label for="subject">Room subject</label>
+                <input id="subject" name="subject" value="{{ subject }}" placeholder="e.g. Weekend plans" required>
+            </div>
+            <button type="submit" class="room-submit" name="create">Create room</button>
+            <p class="room-tip">Chat with Alex while you wait for someone to join.</p>
+            {% else %}
+            <div>
+                <label for="nickname">Guest name</label>
+                <input id="nickname" form="room-list" name="name" value="{{ name }}" placeholder="Your name" autocomplete="nickname" maxlength="24" required>
+            </div>
+            <p>Enter your name, then select Join beside a room.</p>
+            <p class="room-tip"><a href="{{ url_for('inloggning', next='livechatt') }}">Log in</a> to create rooms and chat with Alex.</p>
+            {% endif %}
+            {% if error %}
+            <p class="room-error" role="alert">{{ error }}</p>
+            {% endif %}
+        </form>
+
+        <section class="room-directory" aria-labelledby="rooms-title">
+            <header>
+                <h2 id="rooms-title">Active rooms</h2>
+                <button type="button" id="refresh-rooms">Refresh</button>
+            </header>
+            <input type="search" id="room-search" placeholder="Search rooms by subject" aria-label="Search rooms by subject">
+            <p id="no-results" role="status" hidden>No rooms found.</p>
+            <p id="refresh-error" class="room-error" role="alert" hidden>Couldn’t load the rooms. Try refreshing again.</p>
+            <form method="post" id="room-list" aria-live="polite">
+                <input type="hidden" name="join">
+                {% for code, room in rooms.items() %}
+                <div class="room-row">
+                    <div>
+                        <h3>{{ room.subject }}</h3>
+                        <p>Created by {{ room.creator }}</p>
+                    </div>
+                    <button type="submit" name="code" value="{{ code }}" aria-label="Join {{ room.subject }}">Join</button>
+                </div>
+                {% else %}
+                <div class="empty-rooms">
+                    <img src="{{ url_for('static', filename='images/empty-rooms.svg') }}" alt="">
+                    <h3>No active rooms yet</h3>
+                    <p>{% if session.username %}
+                    Create the first room to start chatting.
+                    {% else %}
+                    Log in to start a room or check back soon.
+                    {% endif %}</p>
+                </div>
+                {% endfor %}
+            </form>
+        </section>
+    </div>
+</main>
+<script src="{{ url_for('static', filename='lobby.js') }}"></script>
+{% endblock %}

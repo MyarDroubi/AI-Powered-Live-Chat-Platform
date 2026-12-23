@@ -1,0 +1,47 @@
+{% extends 'layout.html' %}
+{% set page_class = 'about-page' %}
+{% set title = 'About Livechat' %}
+{% block content %}
+<main>
+    <header class="about-banner">
+        <h1>About Livechat</h1>
+        <p>Hi, I’m Myar, a student at University West in Trollhättan, Sweden.</p>
+    </header>
+
+    <section class="about-story">
+        <div class="about-desk" aria-hidden="true"></div>
+        <div>
+            <h2>Why Livechat?</h2>
+            <p>Sometimes the quickest way to understand something is to talk it through with someone else.</p>
+            <p>Maybe you’re stuck on a piece of code or wondering which laptop to buy for school. I wanted a place where you could ask a question, hear how someone else approached it and ask a follow-up right away.</p>
+        </div>
+    </section>
+
+    <section class="about-purpose">
+        <h2>What you can do here</h2>
+        <div class="purpose-list">
+            <article>
+                <img src="{{ url_for('static', filename='images/conversation.svg') }}" alt="">
+                <h3>Connect</h3>
+                <p>Start a room about something you enjoy or search for a topic that interests you.</p>
+            </article>
+            <article>
+                <img src="{{ url_for('static', filename='images/idea.svg') }}" alt="">
+                <h3>Share knowledge</h3>
+                <p>Join a discussion and share what worked for you. Your experience might help someone else.</p>
+            </article>
+            <article>
+                <img src="{{ url_for('static', filename='images/bot.svg') }}" alt="">
+                <h3>Get help from AI</h3>
+                <p>Ask the chatbot a question while you wait. It steps aside when another person joins.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="about-profile">
+        <span class="profile-initial" aria-hidden="true">M</span>
+        <p>Livechat brings together my interests in technology and communication. I want to make it easier for people to learn from each other, one question at a time.</p>
+        <a class="start-chat" href="{{ url_for('livechatt') }}">Start a conversation <span aria-hidden="true">→</span></a>
+    </section>
+</main>
+{% endblock %}

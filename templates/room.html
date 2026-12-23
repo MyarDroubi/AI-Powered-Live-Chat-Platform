@@ -1,0 +1,78 @@
+{% extends 'layout.html' %}
+{% set page_class = 'room-page' %}
+{% block content %}
+<main class="message-box">
+    <header class="room-header">
+        <h2>{{ subject }}</h2>
+    </header>
+
+    <div class="messages" id="messages" role="log" aria-label="Chat messages"></div>
+
+    <form class="send-bar" id="send-bar">
+        <input type="text" id="message" aria-label="Message" placeholder="Type a message…" autocomplete="off">
+        <button type="submit" id="send-btn">Send</button>
+    </form>
+</main>
+
+<script>
+    const socketio = io();
+    const messages = document.getElementById("messages");
+    const messageInput = document.getElementById("message");
+    const currentName = {{ name | tojson }};
+
+    function showMessage(data, live) {
+        const row = document.createElement("div");
+        const text = document.createElement("p");
+        text.textContent = data.message;
+
+        // Visa när någon kommer eller går som en liten notis.
+        if (!data.subject && (data.message === "has entered the room" || data.message === "has left the room")) {
+            row.className = "room-notice";
+            text.textContent = data.name + " " + data.message;
+        } else {
+            row.className = "chat-bubble";
+            if (data.subject && data.name === currentName) {
+                row.classList.add("mine");
+            }
+
+            const sender = document.createElement("strong");
+            sender.textContent = data.name;
+            row.append(sender);
+        }
+
+        // Tidigare meddelanden saknar tidsstämpel.
+        if (live) {
+            const time = document.createElement("time");
+            const now = new Date();
+            time.dateTime = now.toISOString();
+            time.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            row.append(time);
+        }
+
+        row.append(text);
+        messages.append(row);
+    }
+
+    for (const message of {{ messages | tojson }}) {
+        showMessage(message, false);
+    }
+    messages.scrollTop = messages.scrollHeight;
+
+    socketio.on("message", function (data) {
+        const nearBottom = messages.scrollHeight - messages.scrollTop - messages.clientHeight < 60;
+        showMessage(data, true);
+        if (nearBottom || data.name === currentName) {
+            messages.scrollTop = messages.scrollHeight;
+        }
+    });
+
+    document.getElementById("send-bar").onsubmit = function (event) {
+        event.preventDefault();
+        if (messageInput.value.trim() === "") return;
+
+        socketio.emit("message", { data: messageInput.value });
+        messageInput.value = "";
+        messageInput.focus();
+    };
+</script>
+{% endblock %}

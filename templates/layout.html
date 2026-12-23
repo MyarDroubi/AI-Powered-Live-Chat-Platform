@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title | default('Livechat') }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mycss.css') }}">
+    {% if request.endpoint in ('livechatt', 'room') %}
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js" crossorigin="anonymous"></script>
+    {% endif %}
+</head>
+<body class="{{ page_class }}">
+    {% if page_class != 'auth-page' %}
+    <nav class="navigation">
+        <h1>Livechat</h1>
+        <div class="menu">
+            <a href="{{ url_for('index') }}"{% if request.endpoint == 'index' %} aria-current="page"{% endif %}>Home</a>
+            <a href="{{ url_for('livechatt') }}"{% if request.endpoint in ('livechatt', 'room') %} aria-current="page"{% endif %}>Livechat</a>
+            <a href="{{ url_for('om_oss') }}"{% if request.endpoint == 'om_oss' %} aria-current="page"{% endif %}>About</a>
+        </div>
+        {% if session.username %}
+        <form class="account-menu" method="post" action="{{ url_for('logout') }}">
+            <span>{{ session.username }}</span>
+            <button class="navigation-button" type="submit">Log out</button>
+        </form>
+        {% else %}
+        <a class="navigation-button" href="{{ url_for('inloggning', next=request.endpoint) }}">Log in</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+</body>
+</html>

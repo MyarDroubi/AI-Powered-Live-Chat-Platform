@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}
+{% set page_class = 'auth-page' %}
+{% set title = 'Sign up | Livechat' %}
+{% block content %}
+<main class="auth-card">
+    <a class="auth-brand" href="{{ url_for('index') }}">Livechat</a>
+    <h1>Sign up</h1>
+    <p>Your username is the name people see in chat.</p>
+
+    {% for message in get_flashed_messages() %}
+    <p class="flash error" role="alert">{{ message }}</p>
+    {% endfor %}
+
+    <form method="post">
+        <label for="username">Username</label>
+        <input id="username" name="username" value="{{ request.form.get('username', '') }}" maxlength="24" autocomplete="username" required>
+
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" value="{{ request.form.get('email', '') }}" autocomplete="email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="new-password" required>
+
+        <label for="confirm">Confirm password</label>
+        <input type="password" id="confirm" name="confirm_password" autocomplete="new-password" required>
+
+        <button type="submit">Sign up</button>
+    </form>
+
+    <p>Already have an account? <a href="{{ url_for('inloggning', next=next_page) }}">Log in</a></p>
+</main>
+{% endblock %}

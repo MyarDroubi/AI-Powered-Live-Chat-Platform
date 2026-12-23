@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+{% set page_class = 'introduction' %}
+{% set title = 'Livechat' %}
+{% block content %}
+<section class="kropp-upp">
+    <div class="chat-photo left" aria-hidden="true">
+        <img src="{{ url_for('static', filename='images/1494790108377-be9c29b29330.jpg') }}" alt="">
+    </div>
+    <h1>Welcome to our platform</h1>
+    <p>Start a live chat and get quick answers. Discuss any topic you want.</p>
+    <a class="start-chat" href="{{ url_for('livechatt') }}">Start a chat <span aria-hidden="true">→</span></a>
+    <div class="chat-photo right" aria-hidden="true">
+        <img src="{{ url_for('static', filename='images/1500648767791-00dcc994a43e.jpg') }}" alt="">
+    </div>
+</section>
+
+<section class="kropp-mitten">
+    <h2>Offer</h2>
+    <p>Our platform makes it easy to communicate, both with other users and with our smart chatbot. Get answers to your questions instantly, 24/7!</p>
+</section>
+
+<section class="kropp-nere">
+  <h2>Categories</h2>
+  <p>Create your own topics to talk about. It can be about technology, everyday life, or something completely unique. Here you set the tone for the conversation and invite others to join!</p>
+</section>
+{% endblock %}
